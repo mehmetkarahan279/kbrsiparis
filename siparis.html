@@ -892,6 +892,60 @@
       message("Oturum açılırken hata: " + error.message, true);
     }
   });
+  // Ürünleri silip yeniden yükleme düğmesi
+const clearProductsButton = document.createElement("button");
+clearProductsButton.type = "button";
+clearProductsButton.id = "clear-products";
+clearProductsButton.className = "danger hidden";
+clearProductsButton.textContent = "Tüm ürünleri sil";
+$("import-button").insertAdjacentElement("afterend", clearProductsButton);
+
+// Düğmeyi yalnızca admin kullanabilsin
+const originalOpenApp = openApp;
+openApp = async function (user) {
+  await originalOpenApp(user);
+  clearProductsButton.classList.toggle(
+    "hidden",
+    currentProfile?.role !== "admin"
+  );
+};
+
+// Ürünleri silme işlemi
+clearProductsButton.addEventListener("click", async () => {
+  if (currentProfile?.role !== "admin") {
+    message("Bu işlemi yalnızca admin yapabilir.", true);
+    return;
+  }
+
+  const confirmation = prompt(
+    "Tüm ürünler silinecek. Onaylamak için SİL yazın:"
+  );
+
+  if (confirmation !== "SİL") {
+    message("Silme işlemi iptal edildi.");
+    return;
+  }
+
+  clearProductsButton.disabled = true;
+  message("Ürünler siliniyor…");
+
+  try {
+    const { error } = await db
+      .from("products")
+      .delete()
+      .not("id", "is", null);
+
+    if (error) throw error;
+
+    await loadProducts();
+    message("Ürün listesi silindi. Yeni Excel/CSV dosyanızı seçip aktarabilirsiniz.");
+  } catch (error) {
+    message("Ürünler silinemedi: " + error.message, true);
+  } finally {
+    clearProductsButton.disabled = false;
+  }
+});
+
 </script>
 </body>
 </html>
