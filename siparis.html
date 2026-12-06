@@ -8,33 +8,11 @@
   <style>
     * { box-sizing: border-box; }
     body { margin:0; font:15px Arial,sans-serif; color:#1f2937; background:#f3f5f7; }
-
-    header {
-      background:#163c2b;
-      color:white;
-      padding:14px 24px;
-    }
-
-    .brand {
-      display:flex;
-      align-items:center;
-      gap:14px;
-      min-height:64px;
-    }
-
-    .brand-logo {
-      display:block;
-      width:150px;
-      max-height:64px;
-      object-fit:contain;
-      background:white;
-      border-radius:6px;
-      padding:4px;
-    }
-
+    header { background:#163c2b; color:white; padding:14px 24px; }
+    .brand { display:flex; align-items:center; gap:14px; min-height:64px; }
+    .brand-logo { display:block; width:150px; max-height:64px; object-fit:contain; background:white; border-radius:6px; padding:4px; }
     .brand-title { font-weight:bold; }
     #user-info { margin-left:auto; }
-
     main { max-width:1150px; margin:24px auto; padding:0 16px; }
     section { background:white; border-radius:10px; padding:20px; margin-bottom:18px; }
 
@@ -223,6 +201,9 @@
 
       <input id="excel-file" type="file" accept=".xlsx,.xls,.csv">
       <button type="button" id="import-button">Excel/CSV aktar</button>
+      <button type="button" id="clear-products" class="danger hidden">
+        Mevcut ürünleri pasife al
+      </button>
 
       <div class="scroll">
         <table>
@@ -291,13 +272,16 @@
     ["orders-page", "new-order-page", "products-page"].forEach(page => {
       $(page).classList.toggle("hidden", page !== id);
     });
+
     if (id === "orders-page") loadOrders();
     if (id === "products-page") loadProducts();
   }
 
   async function loadProducts() {
     const { data, error } = await db.from("products")
-      .select("*").order("product_code");
+      .select("*")
+      .eq("active", true)
+      .order("product_code");
 
     if (error) {
       message("Ürünler yüklenemedi: " + error.message, true);
@@ -371,6 +355,7 @@
     $("role-label").textContent = data.role === "admin" ? "Admin" : "Satıcı";
 
     $("products-nav").classList.toggle("hidden", data.role !== "admin");
+    $("clear-products").classList.toggle("hidden", data.role !== "admin");
     $("new-order-nav").classList.toggle("hidden", data.role !== "seller");
     $("customers-nav").classList.toggle("hidden", data.role !== "admin");
     $("users-nav").classList.toggle("hidden", data.role !== "admin");
@@ -408,6 +393,40 @@
   $("logout-button").addEventListener("click", async () => {
     await db.auth.signOut();
     location.reload();
+  });
+
+  $("clear-products").addEventListener("click", async () => {
+    if (currentProfile?.role !== "admin") {
+      message("Bu işlemi yalnızca admin yapabilir.", true);
+      return;
+    }
+
+    const confirmation = prompt(
+      "Mevcut ürünler pasife alınacak ve stok bağlantıları korunacak. Onaylamak için PASİFE AL yazın:"
+    );
+
+    if (confirmation !== "PASİFE AL") {
+      message("İşlem iptal edildi.");
+      return;
+    }
+
+    $("clear-products").disabled = true;
+    message("Mevcut ürünler pasife alınıyor…");
+
+    try {
+      const { error } = await db.from("products")
+        .update({ active: false })
+        .not("id", "is", null);
+
+      if (error) throw error;
+
+      await loadProducts();
+      message("Mevcut ürünler pasife alındı. Yeni Excel/CSV dosyanızı şimdi aktarabilirsiniz.");
+    } catch (error) {
+      message("Ürünler pasife alınamadı: " + error.message, true);
+    } finally {
+      $("clear-products").disabled = false;
+    }
   });
 
   document.querySelectorAll("nav button[data-page]").forEach(button => {
@@ -892,60 +911,6 @@
       message("Oturum açılırken hata: " + error.message, true);
     }
   });
-  // Ürünleri silip yeniden yükleme düğmesi
-const clearProductsButton = document.createElement("button");
-clearProductsButton.type = "button";
-clearProductsButton.id = "clear-products";
-clearProductsButton.className = "danger hidden";
-clearProductsButton.textContent = "Tüm ürünleri sil";
-$("import-button").insertAdjacentElement("afterend", clearProductsButton);
-
-// Düğmeyi yalnızca admin kullanabilsin
-const originalOpenApp = openApp;
-openApp = async function (user) {
-  await originalOpenApp(user);
-  clearProductsButton.classList.toggle(
-    "hidden",
-    currentProfile?.role !== "admin"
-  );
-};
-
-// Ürünleri silme işlemi
-clearProductsButton.addEventListener("click", async () => {
-  if (currentProfile?.role !== "admin") {
-    message("Bu işlemi yalnızca admin yapabilir.", true);
-    return;
-  }
-
-  const confirmation = prompt(
-    "Tüm ürünler silinecek. Onaylamak için SİL yazın:"
-  );
-
-  if (confirmation !== "SİL") {
-    message("Silme işlemi iptal edildi.");
-    return;
-  }
-
-  clearProductsButton.disabled = true;
-  message("Ürünler siliniyor…");
-
-  try {
-    const { error } = await db
-      .from("products")
-      .delete()
-      .not("id", "is", null);
-
-    if (error) throw error;
-
-    await loadProducts();
-    message("Ürün listesi silindi. Yeni Excel/CSV dosyanızı seçip aktarabilirsiniz.");
-  } catch (error) {
-    message("Ürünler silinemedi: " + error.message, true);
-  } finally {
-    clearProductsButton.disabled = false;
-  }
-});
-
 </script>
 </body>
 </html>
