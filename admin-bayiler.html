@@ -170,7 +170,7 @@
   function renderDealers() {
     $("dealers-body").innerHTML = dealers.map(dealer => {
       const dealerAssignments = assignments.filter(
-        a => Number(a.dealer_id) === Number(dealer.id)
+        a => String(a.dealer_id) === String(dealer.id)
       );
 
       const assignedNames = dealerAssignments.map(a => {
@@ -226,7 +226,7 @@
 
     document.querySelectorAll(".assign-button").forEach(button => {
       button.addEventListener("click", async () => {
-        const dealerId = Number(button.dataset.dealerId);
+        const dealerId = String(button.dataset.dealerId);
         const select = document.querySelector(
           `.seller-select[data-dealer-id="${dealerId}"]`
         );

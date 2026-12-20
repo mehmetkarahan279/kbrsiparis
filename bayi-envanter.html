@@ -482,7 +482,7 @@
       return;
     }
 
-    const dealerId = Number($("dealer-select").value);
+    const dealerId = String($("dealer-select").value);
     const inventoryDate = $("inventory-date").value;
 
     if (!dealerId || !inventoryDate) {
@@ -630,7 +630,7 @@
     }
 
     const dealerId = $("filter-dealer").value;
-    if (dealerId) query = query.eq("dealer_id", Number(dealerId));
+    if (dealerId) query = query.eq("dealer_id", dealerId);
 
     const { data, error } = await query;
 
@@ -641,14 +641,14 @@
 
     counts = data || [];
     const dealerNames = new Map(
-      dealers.map(dealer => [Number(dealer.id), dealer.name])
+      dealers.map(dealer => [String(dealer.id), dealer.name])
     );
 
     $("counts-body").innerHTML = counts.length
       ? counts.map(count => `
           <tr>
             <td>${esc(count.inventory_date)}</td>
-            <td>${esc(dealerNames.get(Number(count.dealer_id)) || "Bayi")}</td>
+            <td>${esc(dealerNames.get(String(count.dealer_id)) || "Bayi")}</td>
             <td>${count.status === "submitted" ? "Gönderildi" : "Taslak"}</td>
             <td>${esc(count.notes || "")}</td>
             <td>
@@ -705,7 +705,7 @@
       .order("created_at", { ascending: false });
 
     if (dealerFilter) {
-      query = query.eq("dealer_id", Number(dealerFilter));
+      query = query.eq("dealer_id", dealerFilter);
     }
 
     const { data: monthlyCounts, error } = await query;
@@ -715,7 +715,7 @@
     const latestByDealer = new Map();
 
     for (const count of monthlyCounts || []) {
-      const dealerId = Number(count.dealer_id);
+      const dealerId = String(count.dealer_id);
       if (!latestByDealer.has(dealerId)) {
         latestByDealer.set(dealerId, count);
       }
@@ -726,7 +726,7 @@
 
     const countIds = selectedCounts.map(count => count.id);
     const countToDealer = new Map(
-      selectedCounts.map(count => [count.id, Number(count.dealer_id)])
+      selectedCounts.map(count => [count.id, String(count.dealer_id)])
     );
 
     const { data: items, error: itemsError } = await db
@@ -784,7 +784,7 @@
       ]);
 
       const dealerNames = new Map(
-        dealers.map(dealer => [Number(dealer.id), dealer.name])
+        dealers.map(dealer => [String(dealer.id), dealer.name])
       );
 
       reportRows = [...keys].map(key => {
@@ -915,7 +915,7 @@
     link.href = url;
     link.download = `KBR-envanter-raporu-${$("filter-month").value}.csv`;
     link.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   $("login-form").addEventListener("submit", async event => {

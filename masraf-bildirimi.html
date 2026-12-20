@@ -905,23 +905,32 @@
         ? $("signature-canvas").toDataURL("image/png")
         : null,
       approval_note: $("approval-note").value.trim() || null,
-      approved_at: new Date().toISOString(),
+      approved_at: status === "approved" ? new Date().toISOString() : null,
       updated_at: new Date().toISOString()
     };
 
     $("approve-expense").disabled = true;
     $("reject-expense").disabled = true;
 
-    const { error } = await db.from("expenses")
+    const { data: updatedRows, error } = await db.from("expenses")
       .update(update)
       .eq("id", selectedExpense.id)
-      .eq("status", "pending");
+      .eq("status", "pending")
+      .select("id");
 
     $("approve-expense").disabled = false;
     $("reject-expense").disabled = false;
 
     if (error) {
       tell("Masraf güncellenemedi: " + error.message, true);
+      return;
+    }
+
+    if (!updatedRows?.length) {
+      $("approval-dialog").close();
+      selectedExpense = null;
+      tell("Bu masraf zaten yanıtlanmış; liste yenileniyor.", true);
+      await loadExpenses();
       return;
     }
 

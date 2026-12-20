@@ -342,7 +342,7 @@
       return;
     }
 
-    const dealerId = Number($("dealer-select").value);
+    const dealerId = String($("dealer-select").value);
     const month = $("sales-month").value;
     const visitDate = $("visit-date").value;
 
@@ -477,7 +477,7 @@
     if (month) query = query.eq("sales_month", monthDate(month));
 
     const dealerId = $("filter-dealer").value;
-    if (dealerId) query = query.eq("dealer_id", Number(dealerId));
+    if (dealerId) query = query.eq("dealer_id", dealerId);
 
     const { data, error } = await query;
 
@@ -490,7 +490,7 @@
 
     $("reports-body").innerHTML = reports.length
       ? reports.map(report => {
-          const dealer = dealers.find(d => Number(d.id) === Number(report.dealer_id));
+          const dealer = dealers.find(d => String(d.id) === String(report.dealer_id));
           const seller = reportUsers.find(u => u.id === report.seller_id);
           const sellerName = report.seller_id === currentUser.id
             ? (profile.full_name || profile.username)
@@ -608,7 +608,7 @@
     }
 
     const reportMap = new Map(reports.map(r => [r.id, r]));
-    const dealerMap = new Map(dealers.map(d => [Number(d.id), d.name]));
+    const dealerMap = new Map(dealers.map(d => [String(d.id), d.name]));
 
     const header = [
       "Satış Ayı", "Ziyaret Tarihi", "Bayi", "Ürün Kodu", "Ürün",
@@ -620,7 +620,7 @@
       return [
         report?.sales_month?.slice(0, 7) || "",
         report?.visit_date || "",
-        dealerMap.get(Number(report?.dealer_id)) || "",
+        dealerMap.get(String(report?.dealer_id)) || "",
         item.product_code,
         item.description,
         item.package_qty,
@@ -645,7 +645,7 @@
     link.href = url;
     link.download = `KBR-bayi-satis-${month}.csv`;
     link.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   $("login-form").addEventListener("submit", async event => {

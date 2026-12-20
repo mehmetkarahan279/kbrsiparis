@@ -165,6 +165,7 @@
 
   const $ = id => document.getElementById(id);
   const token = new URLSearchParams(window.location.search).get("token");
+  if (token) history.replaceState(null, "", location.pathname);
 
   let tokenHash = "";
 

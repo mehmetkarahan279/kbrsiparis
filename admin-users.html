@@ -81,6 +81,12 @@ const PUBLIC_KEY = "sb_publishable_KUa4pP3ANnd9C2qfcZ5TTA_2n_pilbz";
 const db = window.supabase.createClient(SUPABASE_URL, PUBLIC_KEY);
 const $ = (id) => document.getElementById(id);
 
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
     function showMessage(text, error = false) {
       $("message").textContent = text;
       $("message").style.color = error ? "#a83232" : "#17633d";
@@ -95,9 +101,9 @@ const $ = (id) => document.getElementById(id);
 
       $("users-body").innerHTML = (data || []).map(u => `
         <tr>
-          <td>${u.username || ""}</td>
-          <td>${u.full_name || ""}</td>
-          <td>${u.role}</td>
+          <td>${escapeHtml(u.username)}</td>
+          <td>${escapeHtml(u.full_name)}</td>
+          <td>${escapeHtml(u.role)}</td>
           <td>${u.active ? "Aktif" : "Kapalı"}</td>
         </tr>
       `).join("");

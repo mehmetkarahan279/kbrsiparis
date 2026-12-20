@@ -7,153 +7,82 @@
 
   <style>
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font: 15px Arial, sans-serif;
-      color: #1f2937;
-      background: #f3f5f7;
-    }
-
-    header {
-      background: #163c2b;
-      color: white;
-      padding: 14px 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-height: 64px;
-    }
-
-    .brand-logo {
-      display: block;
-      width: 150px;
-      max-height: 64px;
-      object-fit: contain;
-      background: white;
-      border-radius: 6px;
-      padding: 4px;
-    }
-
-    .brand-title { font-weight: bold; }
-    #user-info { margin-left: auto; }
-
-    main {
-      max-width: 1150px;
-      margin: 24px auto;
-      padding: 0 16px;
-    }
-
-    section {
-      background: white;
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
+    body { margin:0; font:15px Arial,sans-serif; color:#1f2937; background:#f3f5f7; }
+    header { background:#163c2b; color:white; padding:14px 24px; }
+    .brand { display:flex; align-items:center; gap:14px; min-height:64px; }
+    .brand-logo { display:block; width:150px; max-height:64px; object-fit:contain; background:white; border-radius:6px; padding:4px; }
+    .brand-title { font-weight:bold; }
+    #user-info { margin-left:auto; }
+    main { max-width:1150px; margin:24px auto; padding:0 16px; }
+    section { background:white; border-radius:10px; padding:20px; margin-bottom:18px; }
 
     input, select, button {
-      font: inherit;
-      padding: 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      font:inherit;
+      padding:10px;
+      border:1px solid #cbd5e1;
+      border-radius:6px;
     }
 
     button, .nav-link {
-      cursor: pointer;
-      background: #17633d;
-      color: white;
-      border: 0;
-      border-radius: 6px;
-      padding: 10px;
-      text-decoration: none;
-      display: inline-block;
+      cursor:pointer;
+      background:#17633d;
+      color:white;
+      border:0;
+      border-radius:6px;
+      padding:10px;
+      text-decoration:none;
+      display:inline-block;
     }
 
-    button.secondary { background: #475569; }
-    button.danger { background: #a83232; }
-    button:disabled { opacity: .55; cursor: not-allowed; }
+    button.secondary { background:#475569; }
+    button.danger { background:#a83232; }
+    button:disabled { opacity:.55; cursor:not-allowed; }
 
-    nav {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 12px 0;
-    }
+    nav { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+    .field { display:grid; gap:6px; margin:10px 0; }
+    .field input, .field select { width:100%; }
 
-    .field {
-      display: grid;
-      gap: 6px;
-      margin: 10px 0;
-    }
-
-    .field input, .field select { width: 100%; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-    }
-
+    table { width:100%; border-collapse:collapse; margin-top:12px; }
     th, td {
-      text-align: left;
-      padding: 9px;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: top;
+      text-align:left;
+      padding:9px;
+      border-bottom:1px solid #e2e8f0;
+      vertical-align:top;
     }
 
-    .scroll { overflow-x: auto; }
-
-    #message {
-      margin: 12px 0;
-      white-space: pre-wrap;
-    }
-
-    .hidden { display: none !important; }
+    .scroll { overflow-x:auto; }
+    #message { margin:12px 0; white-space:pre-wrap; }
+    .hidden { display:none !important; }
 
     .line {
-      display: grid;
-      grid-template-columns: minmax(210px, 1fr) 85px minmax(230px, 1fr) 130px 65px;
-      gap: 8px;
-      margin: 12px 0;
-      padding: 12px;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      align-items: center;
+      display:grid;
+      grid-template-columns:minmax(210px,1fr) 85px minmax(230px,1fr) 130px 65px;
+      gap:8px;
+      margin:12px 0;
+      padding:12px;
+      border:1px solid #e2e8f0;
+      border-radius:8px;
+      align-items:center;
     }
 
-    .line select, .line input { width: 100%; }
-    .line-discounts { display: flex; flex-wrap: wrap; gap: 6px; }
-    .line-discounts label { font-size: 11px; color: #475569; }
-    .line-discounts input { display: block; width: 68px; padding: 7px; margin-top: 3px; }
-    .line-total { font-size: 13px; font-weight: bold; }
+    .line select, .line input { width:100%; }
+    .line-discounts { display:flex; flex-wrap:wrap; gap:6px; }
+    .line-discounts label { font-size:11px; color:#475569; }
+    .line-discounts input { display:block; width:68px; padding:7px; margin-top:3px; }
+    .line-total { font-size:13px; font-weight:bold; }
 
-    .order-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      min-width: 250px;
+    @media (max-width:850px) {
+      .line { grid-template-columns:1fr 80px; }
+      .line-discounts { grid-column:1 / -1; }
+      .line-total { grid-column:1; }
     }
 
-    .order-actions button {
-      padding: 8px;
-      font-size: 13px;
-    }
-
-    @media (max-width: 850px) {
-      .line { grid-template-columns: 1fr 80px; }
-      .line-discounts { grid-column: 1 / -1; }
-      .line-total { grid-column: 1; }
-    }
-
-    @media (max-width: 550px) {
-      header { padding: 12px; }
-      .brand { gap: 9px; flex-wrap: wrap; }
-      .brand-logo { width: 110px; }
-      .brand-title { font-size: 14px; }
-      #user-info { margin-left: 0; }
+    @media (max-width:550px) {
+      header { padding:12px; }
+      .brand { gap:9px; flex-wrap:wrap; }
+      .brand-logo { width:110px; }
+      .brand-title { font-size:14px; }
+      #user-info { margin-left:0; }
     }
   </style>
 </head>
@@ -162,7 +91,7 @@
 <header class="brand">
   <img
     class="brand-logo"
-    src="https://mehmetkarahan279.github.io/kbrsiparis/logo.png"
+    src="./kbr-logo.png"
     alt="KBR Piknik Ürünleri logosu"
   >
   <strong class="brand-title">KBR Piknik Ürünleri — Sipariş Yönetimi</strong>
@@ -175,11 +104,11 @@
     <form id="login-form">
       <div class="field">
         <label for="email">E-posta</label>
-        <input id="email" type="email" autocomplete="username" required>
+        <input id="email" type="email" required>
       </div>
       <div class="field">
         <label for="password">Şifre</label>
-        <input id="password" type="password" autocomplete="current-password" required>
+        <input id="password" type="password" required>
       </div>
       <button type="submit">Giriş yap</button>
     </form>
@@ -197,6 +126,7 @@
       <button type="button" data-page="products-page" id="products-nav">Ürünler / Excel aktarımı</button>
       <a class="nav-link hidden" id="customers-nav" href="admin-customers.html">Alıcı yönetimi</a>
       <a class="nav-link hidden" id="users-nav" href="admin-users.html">Kullanıcı yönetimi</a>
+      <a class="nav-link hidden" id="dealers-nav" href="admin-bayiler.html">Bayi yönetimi</a>
     </nav>
 
     <div id="message" role="status"></div>
@@ -212,12 +142,8 @@
         <table>
           <thead>
             <tr>
-              <th>Sipariş no</th>
-              <th>Alıcı</th>
-              <th>E-posta</th>
-              <th>Durum</th>
-              <th>Tarih</th>
-              <th>Detay / İşlem</th>
+              <th>Sipariş no</th><th>Alıcı</th><th>E-posta</th>
+              <th>Durum</th><th>Tarih</th><th>Detay / İşlem</th>
             </tr>
           </thead>
           <tbody id="orders-body"></tbody>
@@ -266,7 +192,6 @@
         <p>Ara toplam: <span id="order-subtotal">0,00 TL</span></p>
         <p>İskonto toplamı: <span id="order-discount-total">0,00 TL</span></p>
         <p><strong>Net toplam: <span id="order-total">0,00 TL</span></strong></p>
-
         <button type="submit">Siparişi gönder</button>
       </form>
     </section>
@@ -277,19 +202,16 @@
 
       <input id="excel-file" type="file" accept=".xlsx,.xls,.csv">
       <button type="button" id="import-button">Excel/CSV aktar</button>
-      <button type="button" id="clear-products" class="danger hidden">Mevcut ürünleri pasife al</button>
+      <button type="button" id="clear-products" class="danger hidden">
+        Mevcut ürünleri pasife al
+      </button>
 
       <div class="scroll">
         <table>
           <thead>
             <tr>
-              <th>Kod</th>
-              <th>Açıklama</th>
-              <th>Barkod</th>
-              <th>Paket içi</th>
-              <th>Koli içi</th>
-              <th>Palet içi</th>
-              <th>Fiyat</th>
+              <th>Kod</th><th>Açıklama</th><th>Barkod</th>
+              <th>Paket içi</th><th>Koli içi</th><th>Palet içi</th><th>Fiyat</th>
             </tr>
           </thead>
           <tbody id="products-body"></tbody>
@@ -307,14 +229,15 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <script>
   const SUPABASE_URL = "https://dqejxcvacocisdgcwwdw.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_KUa4pP3ANnd9C2qfcZ5TTA_2n_pilbz";
-  const LOGO_URL = "https://mehmetkarahan279.github.io/kbrsiparis/logo.png";
 
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
 
   let currentUser = null;
   let currentProfile = null;
@@ -325,11 +248,7 @@
 
   const escapeHtml = value =>
     String(value ?? "").replace(/[&<>"']/g, character => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[character]));
 
   const money = value =>
@@ -342,11 +261,8 @@
     draft: "Taslak",
     pending_approval: "Onay bekliyor",
     approved: "Onaylandı",
-    rejected: "Reddedildi",
-    sent_to_shipping: "Sevkiyata iletildi"
+    rejected: "Reddedildi"
   };
-
-  const downloadableStatuses = ["approved", "sent_to_shipping"];
 
   function message(text, isError = false) {
     $("message").textContent = text;
@@ -407,14 +323,14 @@
 
     select.innerHTML = '<option value="">Alıcı seçin</option>' +
       customers.map(c =>
-        `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`
+        `<option value="${c.id}">${escapeHtml(c.name)}</option>`
       ).join("");
 
     select.onchange = () => {
       const customer = customers.find(c => String(c.id) === select.value);
 
       $("customer-info").textContent = customer
-        ? `Yetkili: ${customer.authorized_name || "—"} | E-posta: ${customer.email || "—"}`
+        ? `Yetkili: ${customer.authorized_name || "—"} | E-posta: ${customer.email}`
         : "";
 
       $("payment-term").value = customer?.payment_term || "";
@@ -428,8 +344,7 @@
 
     const { data, error } = await db.from("profiles")
       .select("username, full_name, role, active")
-      .eq("id", user.id)
-      .single();
+      .eq("id", user.id).single();
 
     if (error) throw error;
     if (!data.active) throw new Error("Bu kullanıcı hesabı devre dışı.");
@@ -445,6 +360,7 @@
     $("new-order-nav").classList.toggle("hidden", data.role !== "seller");
     $("customers-nav").classList.toggle("hidden", data.role !== "admin");
     $("users-nav").classList.toggle("hidden", data.role !== "admin");
+    $("dealers-nav").classList.toggle("hidden", data.role !== "admin");
     $("delete-all-orders").classList.toggle("hidden", data.role !== "admin");
     $("new-order-page").classList.toggle("hidden", data.role !== "seller");
     $("products-page").classList.toggle("hidden", data.role !== "admin");
@@ -488,7 +404,7 @@
     }
 
     const confirmation = prompt(
-      "Mevcut ürünler pasife alınacak; eski sipariş bağlantıları korunacak. Onaylamak için PASİFE AL yazın:"
+      "Mevcut ürünler pasife alınacak ve stok bağlantıları korunacak. Onaylamak için PASİFE AL yazın:"
     );
 
     if (confirmation !== "PASİFE AL") {
@@ -507,7 +423,7 @@
       if (error) throw error;
 
       await loadProducts();
-      message("Mevcut ürünler pasife alındı.");
+      message("Mevcut ürünler pasife alındı. Yeni Excel/CSV dosyanızı şimdi aktarabilirsiniz.");
     } catch (error) {
       message("Ürünler pasife alınamadı: " + error.message, true);
     } finally {
@@ -521,10 +437,8 @@
 
   function normHeader(value) {
     return String(value ?? "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, "");
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]/g, "");
   }
 
   function findColumn(row, aliases) {
@@ -538,13 +452,9 @@
     if (value === null || value === undefined || String(value).trim() === "") return null;
 
     let s = String(value).trim().replace(/\s/g, "");
-
     if (s.includes(",") && s.includes(".")) {
-      if (s.lastIndexOf(",") > s.lastIndexOf(".")) {
-        s = s.replace(/\./g, "").replace(",", ".");
-      } else {
-        s = s.replace(/,/g, "");
-      }
+      if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g, "").replace(",", ".");
+      else s = s.replace(/,/g, "");
     } else if (s.includes(",")) {
       s = s.replace(",", ".");
     }
@@ -555,12 +465,8 @@
 
   function productKey(p) {
     return [
-      p.product_code,
-      p.description,
-      p.barcode || "",
-      p.pack_inner ?? "",
-      p.carton_inner ?? "",
-      p.pallet_inner ?? "",
+      p.product_code, p.description, p.barcode || "",
+      p.pack_inner ?? "", p.carton_inner ?? "", p.pallet_inner ?? "",
       Number(p.price || 0).toFixed(2)
     ].join("|").toLowerCase();
   }
@@ -576,21 +482,17 @@
 
       for (const sheetName of workbook.SheetNames) {
         const matrix = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], {
-          header: 1,
-          defval: "",
-          raw: false
+          header: 1, defval: "", raw: false
         });
 
         const headerIndex = matrix.findIndex(row => {
           const headers = row.map(normHeader);
           const hasCode = headers.some(h =>
-            h === "kod" || h.includes("urunkod") ||
-            h === "stokkodu" || h.includes("productcode")
+            h === "kod" || h.includes("urunkod") || h === "stokkodu" || h.includes("productcode")
           );
           const hasDescription = headers.some(h =>
-            h.includes("aciklama") || h === "urunadi" ||
-            h === "urunismi" || h === "description" ||
-            h === "productname"
+            h.includes("aciklama") || h === "urunadi" || h === "urunismi" ||
+            h === "description" || h === "productname"
           );
           return hasCode && hasDescription;
         });
@@ -609,13 +511,8 @@
       if (!rows) throw new Error("Kod ve ürün açıklaması başlıkları bulunamadı.");
 
       const parsed = rows.map(row => ({
-        product_code: String(findColumn(row, [
-          "kod", "urunkodu", "stokkodu", "productcode"
-        ])).trim(),
-        description: String(findColumn(row, [
-          "aciklama", "urunaciklamasi", "urunadi", "urunismi",
-          "description", "productname"
-        ])).trim(),
+        product_code: String(findColumn(row, ["kod", "urunkodu", "stokkodu", "productcode"])).trim(),
+        description: String(findColumn(row, ["aciklama", "urunaciklamasi", "urunadi", "urunismi", "description", "productname"])).trim(),
         barcode: String(findColumn(row, ["barkod", "barcode"])).trim() || null,
         pack_inner: parseNumber(findColumn(row, ["paketici", "paketicinde", "packinner"])),
         carton_inner: parseNumber(findColumn(row, ["koliici", "koliicinde", "cartoninner"])),
@@ -629,17 +526,15 @@
       const existing = new Set(products.map(productKey));
       const added = [];
 
-      for (const product of parsed) {
-        const key = productKey(product);
+      for (const p of parsed) {
+        const key = productKey(p);
         if (!existing.has(key)) {
-          added.push(product);
+          added.push(p);
           existing.add(key);
         }
       }
 
-      if (!added.length) {
-        return message("Yeni ürün yok; aynı kayıtlar önceden aktarılmış olabilir.");
-      }
+      if (!added.length) return message("Yeni ürün yok; aynı kayıtlar önceden aktarılmış olabilir.");
 
       for (let i = 0; i < added.length; i += 100) {
         const { error } = await db.from("products").insert(added.slice(i, i + 100));
@@ -656,13 +551,11 @@
   function refreshProductSelects() {
     document.querySelectorAll(".product-select").forEach(select => {
       const oldValue = select.value;
-
       select.innerHTML = '<option value="">Ürün seçin</option>' +
         products.filter(p => p.active).map(p => {
           const label = `${p.product_code} — ${p.description} (Koli: ${p.carton_inner ?? "—"})`;
-          return `<option value="${escapeHtml(p.id)}">${escapeHtml(label)}</option>`;
+          return `<option value="${p.id}">${escapeHtml(label)}</option>`;
         }).join("");
-
       select.value = oldValue;
     });
   }
@@ -670,7 +563,6 @@
   function addOrderLine() {
     const line = document.createElement("div");
     line.className = "line";
-
     line.innerHTML = `
       <select class="product-select"><option value="">Ürün seçin</option></select>
       <input class="quantity" type="number" min="1" value="1" aria-label="Adet">
@@ -691,11 +583,9 @@
 
     line.querySelector(".product-select").addEventListener("change", calculateTotal);
     line.querySelector(".quantity").addEventListener("input", calculateTotal);
-
-    line.querySelectorAll(".line-discount").forEach(input => {
-      input.addEventListener("input", calculateTotal);
-    });
-
+    line.querySelectorAll(".line-discount").forEach(input =>
+      input.addEventListener("input", calculateTotal)
+    );
     line.querySelector(".remove-line").addEventListener("click", () => {
       line.remove();
       calculateTotal();
@@ -712,19 +602,13 @@
       const product = products.find(
         p => String(p.id) === line.querySelector(".product-select").value
       );
-
       const quantity = Number(line.querySelector(".quantity").value || 0);
       const gross = product ? Number(product.price) * quantity : 0;
       let net = gross;
 
       for (let i = 1; i <= 5; i++) {
         const rate = Number(line.querySelector(`[data-isk="${i}"]`)?.value || 0);
-
-        if (rate < 0 || rate > 100) {
-          net = 0;
-          break;
-        }
-
+        if (rate < 0 || rate > 100) { net = 0; break; }
         net *= (100 - rate) / 100;
       }
 
@@ -752,74 +636,55 @@
       return;
     }
 
-    const customer = customers.find(
-      c => String(c.id) === $("customer-select").value
-    );
-
-    if (!customer) {
-      message("Lütfen kayıtlı alıcı listesinden seçim yapın.", true);
-      return;
-    }
+    const customer = customers.find(c => String(c.id) === $("customer-select").value);
+    if (!customer) return message("Lütfen kayıtlı alıcı listesinden seçim yapın.", true);
 
     const lines = [...document.querySelectorAll("#order-lines .line")]
       .map(line => {
         const product = products.find(
           p => String(p.id) === line.querySelector(".product-select").value
         );
-
         const quantity = Number(line.querySelector(".quantity").value);
         const discounts = [1, 2, 3, 4, 5].map(i =>
           Number(line.querySelector(`[data-isk="${i}"]`).value || 0)
         );
-
-        return product && quantity > 0
-          ? { product, quantity, discounts }
-          : null;
+        return product && quantity > 0 ? { product, quantity, discounts } : null;
       })
       .filter(Boolean);
 
-    if (!lines.length) {
-      message("Siparişe en az bir ürün ekleyin.", true);
-      return;
-    }
-
+    if (!lines.length) return message("Siparişe en az bir ürün ekleyin.", true);
     if (lines.some(item => item.discounts.some(rate => rate < 0 || rate > 100))) {
-      message("Her ürünün iskonto oranı 0 ile 100 arasında olmalıdır.", true);
-      return;
+      return message("Her ürünün iskonto oranı 0 ile 100 arasında olmalıdır.", true);
     }
 
     message("Sipariş kaydediliyor…");
+    const submitButton = $("order-form").querySelector('button[type="submit"]');
+    submitButton.disabled = true;
 
+    try {
     const suffix = globalThis.crypto?.randomUUID
       ? globalThis.crypto.randomUUID().slice(0, 6)
       : Math.random().toString(36).slice(2, 8);
 
-    const orderNumber =
-      "KBR-" +
+    const orderNumber = "KBR-" +
       new Date().toISOString().slice(0, 10).replace(/-/g, "") +
-      "-" +
-      suffix.toUpperCase();
+      "-" + suffix.toUpperCase();
 
-    const { data: order, error: orderError } = await db.from("orders")
-      .insert({
-        order_number: orderNumber,
-        seller_id: currentUser.id,
-        customer_id: customer.id,
-        customer_name: customer.name,
-        customer_email: customer.email,
-        payment_term: $("payment-term").value.trim() || null,
-        payment_method: $("payment-method").value.trim() || null,
-        delivery_address: $("delivery-address").value.trim() || null,
-        delivery_method: $("delivery-method").value.trim() || null,
-        status: "draft"
-      })
-      .select()
-      .single();
+    const { data: order, error: orderError } = await db.from("orders").insert({
+      order_number: orderNumber,
+      seller_id: currentUser.id,
+      customer_id: customer.id,
+      customer_name: customer.name,
+      authorized_name: customer.authorized_name || null,
+      customer_email: customer.email,
+      payment_term: $("payment-term").value.trim() || null,
+      payment_method: $("payment-method").value.trim() || null,
+      delivery_address: $("delivery-address").value.trim() || null,
+      delivery_method: $("delivery-method").value.trim() || null,
+      status: "draft"
+    }).select().single();
 
-    if (orderError) {
-      message("Sipariş oluşturulamadı: " + orderError.message, true);
-      return;
-    }
+    if (orderError) return message("Sipariş oluşturulamadı: " + orderError.message, true);
 
     const orderItems = lines.map(({ product, quantity, discounts }) => ({
       order_id: order.id,
@@ -838,27 +703,16 @@
     }));
 
     const { error: itemsError } = await db.from("order_items").insert(orderItems);
+    if (itemsError) return message("Ürün satırları eklenemedi: " + itemsError.message, true);
 
-    if (itemsError) {
-      message("Ürün satırları eklenemedi: " + itemsError.message, true);
-      return;
-    }
-
-    const { error: submitError } = await db.rpc("submit_order", {
-      p_order_id: order.id
-    });
-
-    if (submitError) {
-      message("Sipariş gönderilemedi: " + submitError.message, true);
-      return;
-    }
+    const { error: submitError } = await db.rpc("submit_order", { p_order_id: order.id });
+    if (submitError) return message("Sipariş gönderilemedi: " + submitError.message, true);
 
     const { error: emailError } = await db.functions.invoke("send-order-email", {
       body: { order_id: order.id }
     });
 
     let emailDetail = emailError?.message || "";
-
     if (emailError?.context) {
       try {
         const response = emailError.context.clone
@@ -880,368 +734,12 @@
       message(`Sipariş ${orderNumber} kaydedildi ve e-posta gönderim hizmetine iletildi.`);
     }
 
+    } finally {
+      submitButton.disabled = false;
+    }
+
     showPage("orders-page");
   });
-
-  async function getOrderExportData(orderId) {
-    const { data: order, error: orderError } = await db.from("orders")
-      .select("*")
-      .eq("id", orderId)
-      .single();
-
-    if (orderError) throw orderError;
-
-    if (!downloadableStatuses.includes(order.status)) {
-      throw new Error("İndirme yalnızca onaylanmış veya sevkiyata iletilmiş siparişlerde kullanılabilir.");
-    }
-
-    const { data: items, error: itemsError } = await db.from("order_items")
-      .select("*")
-      .eq("order_id", orderId)
-      .order("id");
-
-    if (itemsError) throw itemsError;
-
-    return { order, items: items || [] };
-  }
-
-  function safeFilename(order) {
-    return String(order.order_number || "siparis").replace(/[^\w.-]+/g, "_");
-  }
-
-  function csvCell(value) {
-    let text = String(value ?? "");
-    if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
-    return `"${text.replace(/"/g, '""')}"`;
-  }
-
-  function csvDate(value) {
-    if (!value) return "";
-    const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (match) return `${match[3]}.${match[2]}.${match[1]}`;
-
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString("tr-TR");
-  }
-
-  async function exportOrderExcel(orderId) {
-    const { order, items } = await getOrderExportData(orderId);
-    const workbook = XLSX.utils.book_new();
-
-    const rows = [
-      ["KBR PİKNİK ÜRÜNLERİ — SİPARİŞ FORMU"],
-      [],
-      ["Sipariş no", order.order_number || ""],
-      ["Alıcı / firma", order.customer_name || ""],
-      ["Yetkili", order.authorized_name || ""],
-      ["E-posta", order.customer_email || ""],
-      ["Durum", statusText[order.status] || order.status || ""],
-      ["Sipariş tarihi", order.created_at
-        ? new Date(order.created_at).toLocaleDateString("tr-TR") : ""],
-      ["Ödeme vadesi", order.payment_term || ""],
-      ["Ödeme şekli", order.payment_method || ""],
-      ["Teslimat adresi", order.delivery_address || ""],
-      ["Teslim şekli", order.delivery_method || ""],
-      [],
-      ["No", "Ürün kodu", "Ürün açıklaması", "Adet", "Birim fiyat", "Ara tutar",
-        "İSK1", "İSK2", "İSK3", "İSK4", "İSK5", "İskonto tutarı", "Net tutar"],
-      ...items.map((item, index) => {
-        const gross = Number(item.line_total || 0);
-        const rates = [1, 2, 3, 4, 5].map(i => Number(item["isk" + i] || 0));
-
-        let calculatedNet = gross;
-        rates.forEach(rate => { calculatedNet *= (100 - rate) / 100; });
-        calculatedNet = Math.round((calculatedNet + Number.EPSILON) * 100) / 100;
-
-        const discount = item.discount_amount != null
-          ? Number(item.discount_amount)
-          : Math.round((gross - calculatedNet + Number.EPSILON) * 100) / 100;
-
-        return [
-          index + 1,
-          item.product_code || "",
-          item.description || "",
-          Number(item.quantity || 0),
-          Number(item.unit_price || 0),
-          gross,
-          ...rates.map(rate => `${rate}%`),
-          discount,
-          item.net_total != null ? Number(item.net_total) : calculatedNet
-        ];
-      }),
-      [],
-      ["Ara toplam", Number(order.subtotal || 0)],
-      ["Toplam iskonto", Number(order.discount_amount || 0)],
-      ["Net toplam", Number(order.total_amount || 0)],
-      [],
-      ["Fiyatlarımıza KDV dahil değildir."]
-    ];
-
-    const sheet = XLSX.utils.aoa_to_sheet(rows);
-    sheet["!cols"] = [
-      { wch: 7 }, { wch: 16 }, { wch: 38 }, { wch: 10 },
-      { wch: 14 }, { wch: 14 }, { wch: 9 }, { wch: 9 },
-      { wch: 9 }, { wch: 9 }, { wch: 9 }, { wch: 16 }, { wch: 16 }
-    ];
-
-    XLSX.utils.book_append_sheet(workbook, sheet, "Sipariş");
-    XLSX.writeFile(workbook, `${safeFilename(order)}.xlsx`);
-  }
-
-  async function exportOrderCsv(orderId) {
-    const { order, items } = await getOrderExportData(orderId);
-
-    const headers = [
-      "Sipariş No",
-      "Sipariş Tarihi",
-      "Alıcı",
-      "Ürün Kodu",
-      "Ürün Açıklaması",
-      "Adet",
-      "Birim Fiyat",
-      "Ara Tutar",
-      "İSK1 (%)",
-      "İSK2 (%)",
-      "İSK3 (%)",
-      "İSK4 (%)",
-      "İSK5 (%)",
-      "İskonto Tutarı",
-      "Net Tutar"
-    ];
-
-    const rows = items.map(item => {
-      const gross = Number(item.line_total || 0);
-      const rates = [1, 2, 3, 4, 5].map(i => Number(item["isk" + i] || 0));
-
-      let net = gross;
-      rates.forEach(rate => { net *= (100 - rate) / 100; });
-      net = Math.round((net + Number.EPSILON) * 100) / 100;
-
-      const discountAmount = item.discount_amount != null
-        ? Number(item.discount_amount)
-        : Math.round((gross - net + Number.EPSILON) * 100) / 100;
-
-      const netAmount = item.net_total != null ? Number(item.net_total) : net;
-
-      return [
-        order.order_number || "",
-        order.created_at ? new Date(order.created_at).toLocaleDateString("tr-TR") : "",
-        order.customer_name || "",
-        item.product_code || "",
-        item.description || "",
-        Number(item.quantity || 0),
-        Number(item.unit_price || 0).toFixed(2).replace(".", ","),
-        gross.toFixed(2).replace(".", ","),
-        ...rates,
-        discountAmount.toFixed(2).replace(".", ","),
-        netAmount.toFixed(2).replace(".", ",")
-      ];
-    });
-
-    const csv = [headers, ...rows]
-      .map(row => row.map(csvCell).join(";"))
-      .join("\r\n");
-
-    const blob = new Blob(["\uFEFF" + csv], {
-      type: "text/csv;charset=utf-8;"
-    });
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${safeFilename(order)}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  async function exportOrderPdf(orderId) {
-    const { order, items } = await getOrderExportData(orderId);
-
-    const pdfContent = document.createElement("div");
-    pdfContent.style.cssText = `
-      width: 718px;
-      padding: 26px;
-      box-sizing: border-box;
-      background: #fff;
-      color: #1f2937;
-      font-family: Arial, sans-serif;
-    `;
-
-    const itemRows = items.map((item, index) => {
-      const rates = [1, 2, 3, 4, 5].map(i => Number(item["isk" + i] || 0));
-      let calculatedNet = Number(item.line_total || 0);
-
-      rates.forEach(rate => { calculatedNet *= (100 - rate) / 100; });
-      calculatedNet = Math.round((calculatedNet + Number.EPSILON) * 100) / 100;
-
-      const discountAmount = item.discount_amount != null
-        ? Number(item.discount_amount)
-        : Math.round((Number(item.line_total || 0) - calculatedNet + Number.EPSILON) * 100) / 100;
-
-      const netAmount = item.net_total != null ? Number(item.net_total) : calculatedNet;
-      const discounts = rates.map((rate, i) => `İSK${i + 1}: ${rate}%`).join(" | ");
-
-      return `
-        <tr>
-          <td>${index + 1}</td>
-          <td><strong>${escapeHtml(item.product_code || "")}</strong><br>${escapeHtml(item.description || "")}</td>
-          <td>${escapeHtml(item.quantity)}</td>
-          <td>${escapeHtml(money(item.unit_price))}</td>
-          <td>${escapeHtml(money(item.line_total))}</td>
-          <td class="discounts">${escapeHtml(discounts)}</td>
-          <td>${escapeHtml(money(discountAmount))}</td>
-          <td><strong>${escapeHtml(money(netAmount))}</strong></td>
-        </tr>
-      `;
-    }).join("");
-
-    pdfContent.innerHTML = `
-      <header class="pdf-header">
-        <img src="${LOGO_URL}" alt="KBR Piknik Ürünleri logosu">
-        <div>
-          <div class="company-name">KBR PİKNİK ÜRÜNLERİ</div>
-          <div class="document-title">SİPARİŞ FORMU</div>
-        </div>
-      </header>
-
-      <section class="pdf-info">
-        <h2>Sipariş bilgileri</h2>
-        <div class="info-grid">
-          <div><strong>Sipariş no:</strong> ${escapeHtml(order.order_number || "")}</div>
-          <div><strong>Tarih:</strong> ${order.created_at ? new Date(order.created_at).toLocaleDateString("tr-TR") : ""}</div>
-          <div><strong>Durum:</strong> ${escapeHtml(statusText[order.status] || order.status || "")}</div>
-          <div><strong>Alıcı / firma:</strong> ${escapeHtml(order.customer_name || "")}</div>
-          <div><strong>Yetkili:</strong> ${escapeHtml(order.authorized_name || "")}</div>
-          <div><strong>E-posta:</strong> ${escapeHtml(order.customer_email || "")}</div>
-        </div>
-      </section>
-
-      <section class="pdf-info">
-        <h2>Ödeme ve teslimat</h2>
-        <div class="info-grid">
-          <div><strong>Ödeme vadesi:</strong> ${escapeHtml(order.payment_term || "")}</div>
-          <div><strong>Ödeme şekli:</strong> ${escapeHtml(order.payment_method || "")}</div>
-          <div><strong>Teslim şekli:</strong> ${escapeHtml(order.delivery_method || "")}</div>
-          <div class="full-width"><strong>Teslimat adresi:</strong> ${escapeHtml(order.delivery_address || "")}</div>
-        </div>
-      </section>
-
-      <section class="pdf-lines">
-        <h2>Sipariş kalemleri</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>No</th><th>Ürün</th><th>Adet</th><th>Birim fiyat</th>
-              <th>Ara tutar</th><th>İskontolar</th><th>İskonto tutarı</th><th>Net tutar</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${itemRows || '<tr><td colspan="8">Sipariş kalemi bulunamadı.</td></tr>'}
-          </tbody>
-        </table>
-      </section>
-
-      <section class="pdf-summary">
-        <div><span>Ara toplam</span><strong>${escapeHtml(money(order.subtotal))}</strong></div>
-        <div><span>Toplam iskonto</span><strong>${escapeHtml(money(order.discount_amount))}</strong></div>
-        <div class="net-total"><span>Net toplam</span><strong>${escapeHtml(money(order.total_amount))}</strong></div>
-        <p>Fiyatlarımıza KDV dahil değildir.</p>
-      </section>
-
-      <section class="pdf-signatures">
-        <div>
-          <strong>Hazırlayan / Satıcı</strong>
-          <p>Ad Soyad: __________________________</p>
-          <p>İmza: ______________________________</p>
-        </div>
-        <div>
-          <strong>Alıcı onayı</strong>
-          <p>Ad Soyad: __________________________</p>
-          <p>İmza: ______________________________</p>
-        </div>
-      </section>
-
-      <footer class="pdf-footer">KBR Piknik Ürünleri — Sipariş Yönetim Sistemi</footer>
-    `;
-
-    const style = document.createElement("style");
-    style.textContent = `
-      * { box-sizing: border-box; }
-      .pdf-header {
-        display:flex; align-items:center; gap:16px;
-        padding-bottom:12px; margin-bottom:14px;
-        border-bottom:4px solid #17633d;
-      }
-      .pdf-header img { width:115px; height:66px; object-fit:contain; }
-      .company-name { color:#163c2b; font-size:20px; font-weight:bold; }
-      .document-title { margin-top:5px; color:#475569; font-size:12px; font-weight:bold; letter-spacing:1px; }
-      .pdf-info { margin:12px 0; padding:12px; background:#f3f7f4; border:1px solid #d7e5dc; }
-      .pdf-info h2, .pdf-lines h2 { margin:0 0 9px; color:#163c2b; font-size:13px; text-transform:uppercase; }
-      .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px 14px; font-size:9px; line-height:1.4; }
-      .full-width { grid-column:1 / -1; }
-      .pdf-lines { margin-top:14px; }
-      .pdf-lines table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:7px; }
-      .pdf-lines th, .pdf-lines td { padding:4px 3px; border:1px solid #cbd5e1; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
-      .pdf-lines th { color:#fff; background:#163c2b; }
-      .pdf-lines th:nth-child(1) { width:4%; }
-      .pdf-lines th:nth-child(2) { width:23%; }
-      .pdf-lines th:nth-child(3) { width:7%; }
-      .pdf-lines th:nth-child(4) { width:11%; }
-      .pdf-lines th:nth-child(5) { width:11%; }
-      .pdf-lines th:nth-child(6) { width:20%; }
-      .pdf-lines th:nth-child(7) { width:12%; }
-      .pdf-lines th:nth-child(8) { width:12%; }
-      .discounts { font-size:6px; line-height:1.3; }
-      .pdf-summary { width:250px; margin:12px 0 0 auto; font-size:9px; }
-      .pdf-summary > div { display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #e2e8f0; }
-      .pdf-summary .net-total { margin-top:3px; padding-top:6px; border-top:2px solid #17633d; color:#163c2b; font-size:12px; }
-      .pdf-summary p { text-align:right; font-size:8px; font-weight:bold; }
-      .pdf-signatures { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:20px; page-break-inside:avoid; }
-      .pdf-signatures > div { min-height:76px; padding:9px; border:1px solid #94a3b8; font-size:8px; line-height:1.4; }
-      .pdf-footer { margin-top:15px; padding-top:7px; border-top:1px solid #cbd5e1; color:#64748b; text-align:center; font-size:7px; }
-    `;
-
-    pdfContent.prepend(style);
-    document.body.appendChild(pdfContent);
-
-    try {
-      const logo = pdfContent.querySelector(".pdf-header img");
-
-      if (logo && !logo.complete) {
-        await new Promise(resolve => {
-          const timeout = setTimeout(resolve, 4000);
-          logo.onload = logo.onerror = () => {
-            clearTimeout(timeout);
-            resolve();
-          };
-        });
-      }
-
-      await html2pdf().set({
-        margin: 8,
-        filename: `${safeFilename(order)}.pdf`,
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: "#ffffff"
-        },
-        jsPDF: {
-          unit: "mm",
-          format: "a4",
-          orientation: "portrait"
-        },
-        pagebreak: {
-          mode: ["css", "legacy"],
-          avoid: ["tr", ".pdf-summary", ".pdf-signatures"]
-        }
-      }).from(pdfContent).save();
-    } finally {
-      pdfContent.remove();
-    }
-  }
 
   async function loadOrders() {
     if (!currentProfile) return;
@@ -1255,105 +753,46 @@
       return;
     }
 
-    $("orders-body").innerHTML = (data || []).map(order => {
-      const canDownload = downloadableStatuses.includes(order.status);
+    $("orders-body").innerHTML = (data || []).map(order => `
+      <tr>
+        <td>${escapeHtml(order.order_number)}</td>
+        <td>${escapeHtml(order.customer_name)}</td>
+        <td>${escapeHtml(order.customer_email)}</td>
+        <td>
+          ${currentProfile.role === "admin"
+            ? `<select class="status-select" data-id="${escapeHtml(order.id)}">
+                ${Object.entries(statusText).map(([value, label]) =>
+                  `<option value="${value}" ${order.status === value ? "selected" : ""}>${label}</option>`
+                ).join("")}
+              </select>
+              <button type="button" class="save-status" data-id="${escapeHtml(order.id)}">Kaydet</button>`
+            : escapeHtml(statusText[order.status] || order.status)}
+        </td>
+        <td>${new Date(order.created_at).toLocaleDateString("tr-TR")}</td>
+        <td>
+          <button type="button" class="secondary show-details" data-id="${escapeHtml(order.id)}">Görüntüle</button>
+          ${currentProfile.role === "admin"
+            ? `<button type="button" class="danger delete-order" data-id="${escapeHtml(order.id)}">Sil</button>`
+            : ""}
+        </td>
+      </tr>
+    `).join("");
 
-      return `
-        <tr>
-          <td>${escapeHtml(order.order_number)}</td>
-          <td>${escapeHtml(order.customer_name)}</td>
-          <td>${escapeHtml(order.customer_email)}</td>
-          <td>
-            ${currentProfile.role === "admin"
-              ? `<select class="status-select" data-id="${escapeHtml(order.id)}">
-                  ${Object.entries(statusText).map(([value, label]) =>
-                    `<option value="${value}" ${order.status === value ? "selected" : ""}>${label}</option>`
-                  ).join("")}
-                </select>
-                <button type="button" class="save-status" data-id="${escapeHtml(order.id)}">Kaydet</button>`
-              : escapeHtml(statusText[order.status] || order.status)}
-          </td>
-          <td>${order.created_at ? new Date(order.created_at).toLocaleDateString("tr-TR") : ""}</td>
-          <td>
-            <div class="order-actions">
-              <button type="button" class="secondary show-details"
-                      data-id="${escapeHtml(order.id)}">Görüntüle</button>
-              ${canDownload ? `
-                <button type="button" class="secondary export-excel"
-                        data-id="${escapeHtml(order.id)}">Excel indir</button>
-                <button type="button" class="secondary export-csv"
-                        data-id="${escapeHtml(order.id)}">CSV indir</button>
-                <button type="button" class="secondary export-pdf"
-                        data-id="${escapeHtml(order.id)}">PDF indir</button>
-              ` : ""}
-              ${currentProfile.role === "admin"
-                ? `<button type="button" class="danger delete-order" data-id="${escapeHtml(order.id)}">Sil</button>`
-                : ""}
-            </div>
-          </td>
-        </tr>
-      `;
-    }).join("");
-
-    document.querySelectorAll(".show-details").forEach(button => {
-      button.addEventListener("click", () => showOrderDetails(button.dataset.id));
-    });
-
-    document.querySelectorAll(".export-excel").forEach(button => {
-      button.addEventListener("click", async () => {
-        button.disabled = true;
-        try {
-          await exportOrderExcel(button.dataset.id);
-          message("Excel dosyası indirildi.");
-        } catch (error) {
-          message("Excel oluşturulamadı: " + error.message, true);
-        } finally {
-          button.disabled = false;
-        }
-      });
-    });
-
-    document.querySelectorAll(".export-csv").forEach(button => {
-      button.addEventListener("click", async () => {
-        button.disabled = true;
-        try {
-          await exportOrderCsv(button.dataset.id);
-          message("CSV dosyası indirildi.");
-        } catch (error) {
-          message("CSV oluşturulamadı: " + error.message, true);
-        } finally {
-          button.disabled = false;
-        }
-      });
-    });
-
-    document.querySelectorAll(".export-pdf").forEach(button => {
-      button.addEventListener("click", async () => {
-        button.disabled = true;
-        try {
-          await exportOrderPdf(button.dataset.id);
-          message("PDF dosyası indirildi.");
-        } catch (error) {
-          message("PDF oluşturulamadı: " + error.message, true);
-        } finally {
-          button.disabled = false;
-        }
-      });
-    });
+    document.querySelectorAll(".show-details").forEach(button =>
+      button.addEventListener("click", () => showOrderDetails(button.dataset.id))
+    );
 
     document.querySelectorAll(".save-status").forEach(button => {
       button.addEventListener("click", async () => {
         const select = document.querySelector(
           `.status-select[data-id="${button.dataset.id}"]`
         );
-
         const { error } = await db.from("orders")
           .update({ status: select.value })
           .eq("id", button.dataset.id);
 
-        if (error) {
-          message("Durum güncellenemedi: " + error.message, true);
-        } else {
+        if (error) message("Durum güncellenemedi: " + error.message, true);
+        else {
           message("Sipariş durumu güncellendi.");
           await loadOrders();
         }
@@ -1408,9 +847,7 @@
 
   async function showOrderDetails(orderId) {
     const { data: order, error: orderError } = await db.from("orders")
-      .select("*")
-      .eq("id", orderId)
-      .single();
+      .select("*").eq("id", orderId).single();
 
     if (orderError) {
       message("Sipariş alınamadı: " + orderError.message, true);
@@ -1418,9 +855,7 @@
     }
 
     const { data: items, error: itemsError } = await db.from("order_items")
-      .select("*")
-      .eq("order_id", orderId)
-      .order("id");
+      .select("*").eq("order_id", orderId).order("id");
 
     if (itemsError) {
       message("Sipariş kalemleri alınamadı: " + itemsError.message, true);
